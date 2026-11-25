@@ -1079,12 +1079,36 @@ section.tight.listing-section { padding-top: 28px; }
   white-space: nowrap;
 }
 @media (max-width: 760px) {
-  .worth-note { grid-template-columns: 1fr; row-gap: 14px; margin: 20px 0 36px; }
-  .worth-note .worth-note__lead { max-width: none; font-size: clamp(1.7rem, 7.2vw, 2rem); }
+  /* Phones: the lamps are the focus, so the message is compact. Small
+     headline, small text, one step up for the key line, tight spacing. */
+  .worth-note {
+    grid-template-columns: 1fr;
+    row-gap: 8px;
+    margin: 16px 0 26px;
+  }
+  .worth-note .worth-note__lead {
+    font-size: 1.45rem;
+    line-height: 1.15;
+    max-width: none;
+  }
   .worth-note__body { padding-top: 0; }
-  .worth-note__body p { font-size: 1rem; line-height: 1.65; margin-bottom: 1.1em; max-width: none; }
-  .worth-note__body .worth-note__stress { font-size: 1.45rem; max-width: none; margin: 1.3em 0 0.6em; }
-  .worth-note__body .worth-note__close { font-size: 1.15rem; }
+  .worth-note__body p {
+    font-size: 0.92rem;
+    line-height: 1.58;
+    max-width: none;
+    margin: 0 0 0.5em;
+  }
+  .worth-note__body .worth-note__stress {
+    font-size: 1.22rem;
+    line-height: 1.22;
+    max-width: none;
+    margin: 1.2em 0 0.3em;
+  }
+  .worth-note__body .worth-note__close {
+    font-size: 0.98rem;
+    line-height: 1.4;
+    margin-top: 1.1em;
+  }
 }
 
 /* ============================================================
