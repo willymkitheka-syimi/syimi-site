@@ -1018,6 +1018,76 @@ section.tight.listing-section { padding-top: 28px; }
 }
 
 /* ============================================================
+   Floor lamps page: "worth it" message under the title.
+   Editorial two-column: the statement on the left, the reasoning
+   on the right. No box or rule, just space and type.
+   ============================================================ */
+.worth-note {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  column-gap: clamp(32px, 6vw, 88px);
+  align-items: start;
+  margin: clamp(28px, 4vw, 52px) 0 clamp(44px, 6vw, 80px);
+}
+.worth-note .worth-note__lead {
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  max-width: 14ch;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.worth-note__body { padding-top: 0.5em; }
+.worth-note__body p {
+  font-size: 1.04rem;
+  line-height: 1.75;
+  color: rgba(28, 22, 19, 0.78);
+  max-width: 50ch;
+  margin: 0 0 1.4em;
+}
+.worth-note__body .worth-note__stress {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2vw, 1.65rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  max-width: 22ch;
+  margin: 1.6em 0 0.7em;
+  text-wrap: balance;
+}
+.worth-note__body .worth-note__close {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: var(--mahogany);
+  margin: 0;
+  text-wrap: balance;
+}
+/* The statement opens the page. The "Floor lamps" title stays in the page
+   for screen readers and search engines, just not drawn. */
+.section-head--sr-phone {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .worth-note { grid-template-columns: 1fr; row-gap: 14px; margin: 20px 0 36px; }
+  .worth-note .worth-note__lead { max-width: none; font-size: clamp(1.7rem, 7.2vw, 2rem); }
+  .worth-note__body { padding-top: 0; }
+  .worth-note__body p { font-size: 1rem; line-height: 1.65; margin-bottom: 1.1em; max-width: none; }
+  .worth-note__body .worth-note__stress { font-size: 1.45rem; max-width: none; margin: 1.3em 0 0.6em; }
+  .worth-note__body .worth-note__close { font-size: 1.15rem; }
+}
+
+/* ============================================================
    Mobile refinements — logo and footer text scale.
    Deliberately placed at the very end of the file (not inside
    any earlier media-query block) so it comes after every other
