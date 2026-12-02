@@ -503,6 +503,7 @@ form.enquiry textarea { min-height: 120px; resize: vertical; }
 .thumb-col {
   display: grid;
   grid-template-rows: repeat(4, 108px);
+  grid-auto-rows: 108px; /* a fifth photo (Subira) gets the same height */
   gap: 8px;
   width: 72px;
 }

@@ -143,6 +143,15 @@ const ALSO_LIKE_FAMILIES = {
       { slug: 'oatmeal',        name: 'Haven — Oatmeal' }
     ]
   },
+  subira: {
+    variants: [
+      { slug: 'beige',        name: 'Subira — Beige' },
+      { slug: 'offwhite',     name: 'Subira — Off-white' },
+      { slug: 'slategrey',    name: 'Subira — Slate grey' },
+      { slug: 'charcoalgrey', name: 'Subira — Charcoal grey' },
+      { slug: 'oatmeal',      name: 'Subira — Oatmeal' }
+    ]
+  },
   penumbra: {
     priceKey: 'penumbra',
     variants: [

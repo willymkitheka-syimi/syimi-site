@@ -49,7 +49,9 @@
 
    Each Haven colour (haven-beige, haven-offwhite, haven-lightslategrey,
    haven-charcoalgrey, haven-oatmeal) has its own entry, so every
-   colour can be priced, or put on offer, separately.
+   colour can be priced, or put on offer, separately. The same goes for
+   each Subira colour (subira-beige, subira-charcoalgrey, subira-offwhite,
+   subira-oatmeal, subira-slategrey).
 
    Penumbra and Umbra each have their own entry at the bottom of the list.
    ============================================================ */
@@ -89,6 +91,26 @@ window.SYIMI_PRICES = {
   "haven-oatmeal": {
     price: 13600,
     offer: { active: false, discountedPrice: 11400, deadline: "soon" }
+  },
+  "subira-beige": {
+    price: 13100,
+    offer: { active: false, discountedPrice: 11900, deadline: "soon" }
+  },
+  "subira-charcoalgrey": {
+    price: 13100,
+    offer: { active: false, discountedPrice: 11900, deadline: "soon" }
+  },
+  "subira-offwhite": {
+    price: 13100,
+    offer: { active: false, discountedPrice: 11900, deadline: "soon" }
+  },
+  "subira-oatmeal": {
+    price: 14200,
+    offer: { active: false, discountedPrice: 12900, deadline: "soon" }
+  },
+  "subira-slategrey": {
+    price: 14200,
+    offer: { active: false, discountedPrice: 12900, deadline: "soon" }
   },
   penumbra: {
     price: 16000,
