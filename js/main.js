@@ -153,7 +153,6 @@ const ALSO_LIKE_FAMILIES = {
     ]
   },
   penumbra: {
-    priceKey: 'penumbra',
     variants: [
       { slug: 'beige',    name: 'Penumbra — Beige' },
       { slug: 'offwhite', name: 'Penumbra — Off-white' },

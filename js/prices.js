@@ -53,7 +53,8 @@
    each Subira colour (subira-beige, subira-charcoalgrey, subira-offwhite,
    subira-oatmeal, subira-slategrey).
 
-   Penumbra and Umbra each have their own entry at the bottom of the list.
+   Each Penumbra colour (penumbra-beige, penumbra-offwhite, penumbra-black)
+   also has its own entry at the bottom of the list.
    ============================================================ */
 window.SYIMI_PRICES = {
   orimu: {
@@ -73,46 +74,54 @@ window.SYIMI_PRICES = {
     offer: { active: false, discountedPrice: 6499, deadline: "soon" }
   },
   "haven-beige": {
-    price: 12500,
+    price: 13500,
     offer: { active: false, discountedPrice: 11400, deadline: "soon" }
   },
   "haven-offwhite": {
-    price: 12500,
+    price: 13500,
     offer: { active: false, discountedPrice: 11400, deadline: "soon" }
   },
   "haven-lightslategrey": {
-    price: 13600,
+    price: 14600,
     offer: { active: false, discountedPrice: 11400, deadline: "soon" }
   },
   "haven-charcoalgrey": {
-    price: 12500,
+    price: 13500,
     offer: { active: false, discountedPrice: 11400, deadline: "soon" }
   },
   "haven-oatmeal": {
-    price: 13600,
+    price: 14600,
     offer: { active: false, discountedPrice: 11400, deadline: "soon" }
   },
   "subira-beige": {
-    price: 13100,
+    price: 15000,
     offer: { active: false, discountedPrice: 11900, deadline: "soon" }
   },
   "subira-charcoalgrey": {
-    price: 13100,
+    price: 15000,
     offer: { active: false, discountedPrice: 11900, deadline: "soon" }
   },
   "subira-offwhite": {
-    price: 13100,
+    price: 15000,
     offer: { active: false, discountedPrice: 11900, deadline: "soon" }
   },
   "subira-oatmeal": {
-    price: 14200,
+    price: 16100,
     offer: { active: false, discountedPrice: 12900, deadline: "soon" }
   },
   "subira-slategrey": {
-    price: 14200,
+    price: 16100,
     offer: { active: false, discountedPrice: 12900, deadline: "soon" }
   },
-  penumbra: {
+  "penumbra-beige": {
+    price: 17500,
+    offer: { active: false, discountedPrice: 14900, deadline: "soon" }
+  },
+  "penumbra-offwhite": {
+    price: 17500,
+    offer: { active: false, discountedPrice: 14900, deadline: "soon" }
+  },
+  "penumbra-black": {
     price: 16000,
     offer: { active: false, discountedPrice: 14900, deadline: "soon" }
   }
