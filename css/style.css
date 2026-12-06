@@ -26,6 +26,8 @@
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; overflow-x: hidden; }
+/* "See other floor lamps" and similar buttons land here: the first row of lamps, just after the intro text */
+#lamps { scroll-margin-top: 16px; }
 
 body {
   margin: 0;

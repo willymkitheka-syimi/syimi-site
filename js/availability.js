@@ -186,7 +186,7 @@ window.SYIMI_DELIVERY_SETTINGS = {
 
     var actions = el("div", "sold-actions");
     var see = el("a", "btn btn-outline", W.seeAvailable);
-    see.href = base + (others.length ? LAMPS[others[0]].url : "floor-lamps.html");
+    see.href = base + (others.length ? LAMPS[others[0]].url : "floor-lamps.html#lamps");
     actions.appendChild(see);
     var wait = el("a", "btn btn-primary", W.waitlist);
     wait.href = "#";

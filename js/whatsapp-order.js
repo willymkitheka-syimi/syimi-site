@@ -371,12 +371,16 @@
     var l = W.line(lineData(p));
     return '<strong>' + esc(l.lead) + '</strong> ' + esc(l.rest);
   }
+  // "tomorrow, Friday 11 December" (a near date feels closer in words than in numbers)
+  function whenText(d) {
+    return (d.relative ? d.relative + ', ' : '') + d.label;
+  }
   function lineData(p) {
     return {
       sameDay: p.sameDay,
       madeToOrder: p.status === D.status.madeToOrder,
       madeToOrderDays: p.madeToOrderDays,
-      earliest: p.earliest.label
+      earliest: whenText(p.earliest)
     };
   }
 
@@ -455,7 +459,7 @@
       plan = fresh;
       var day = dayFor(chosenDay), win = null;
       day.windows.forEach(function (w) { if (w.id === chosenTime) win = w; });
-      when = day.label + ', ' + win.label;
+      when = whenText(day) + ', ' + win.label;
       sameDay = day.relative === 'today';
     }
 
