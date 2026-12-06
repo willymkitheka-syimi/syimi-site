@@ -20,6 +20,73 @@ window.SYIMI_AVAILABILITY = {
   "penumbra-beige":    "Available"    // "Available" or "Sold"
 };
 
+/* ============================================================
+   SYIMI DELIVERY SETTINGS — what you change week to week.
+
+   Customers never see these words. They only see a delivery date.
+   The rules that turn these settings into dates are in
+   js/delivery-rules.js. You should not need to open that file.
+
+   HOW TO EDIT:  change only the words between the quote marks, or
+   the date, or true / false. Keep the commas and brackets where
+   they are. Then commit and push.
+
+   If something here is mistyped, the site quietly uses the safe
+   rules (every colour "Shade to prepare", no same-day) and ordering
+   still works. Open the browser console on a lamp page to see what
+   it did not understand.
+   ============================================================ */
+window.SYIMI_DELIVERY_SETTINGS = {
+
+  // 1. THE SHADE FOR EACH COLOUR.  "Shade on hand"  or  "Shade to prepare".
+  //    Any colour can be either. A colour that is missing or mistyped
+  //    counts as "Shade to prepare". Penumbra is always made to order,
+  //    so it is not listed.
+  shades: {
+    "haven-beige":        "Shade to prepare",
+    "haven-charcoalgrey": "Shade to prepare",
+    "haven-lightslategrey": "Shade to prepare",
+    "haven-oatmeal":      "Shade to prepare",
+    "haven-offwhite":     "Shade to prepare",
+    "subira-beige":       "Shade to prepare",
+    "subira-charcoalgrey": "Shade to prepare",
+    "subira-oatmeal":     "Shade to prepare",
+    "subira-offwhite":    "Shade to prepare",
+    "subira-slategrey":   "Shade to prepare"
+  },
+
+  // 2. AWAY.  The last day you are away, as "YYYY-MM-DD". Delivery then
+  //    starts on the first working day after it. Leave "" when you are here.
+  awayUntil: "",
+
+  // 3. CLOSED DATES, as "YYYY-MM-DD" (public holidays, stock-take...).
+  //    Sundays are always closed, so they are not listed. Remove the // in
+  //    front of a date to close on it. Keep a comma after every date.
+  closedDates: [
+    // "2026-12-12",   // Jamhuri Day (Saturday)
+    // "2026-12-25",   // Christmas Day (Friday)
+    // "2026-12-26",   // Boxing Day (Saturday)
+    // "2027-01-01",   // New Year's Day (Friday)
+  ],
+
+  // 4. SAME-DAY.  true = a lamp with "Shade on hand" can be requested for
+  //    today (inside Nairobi). false = switched off.
+  sameDay: true,
+
+  // ---- Rarely changed ----
+
+  sameDayAfternoonBefore: "10:00",   // ordered before this: today's Afternoon and Evening
+  sameDayEveningBefore:   "12:00",   // ordered before this: today's Evening only
+  penumbraWorkingDays: 3,            // Penumbra: working days after the order day
+
+  // The three delivery windows, as [start hour, end hour] on a 24-hour clock.
+  windows: {
+    morning:   [9, 12],
+    afternoon: [12, 16],
+    evening:   [16, 19]
+  }
+};
+
 /* ------------------------------------------------------------
    Everything below applies the settings above to the site.
    ------------------------------------------------------------ */

@@ -21,6 +21,14 @@
    Number:  taken from the button's own WhatsApp link, so the number stays
             in one place (js/main.js).
 
+   Delivery days and times: js/delivery-rules.js works out the earliest
+   delivery day and the time windows, from the settings in js/availability.js.
+   This file only shows the result. If delivery-rules.js is missing, the
+   day picker is left out and the earliest date is agreed on WhatsApp.
+
+   The same "earliest delivery" line is shown on the product page, under the
+   price, and again in this dialog.
+
    Edit the sentences in the WORDING block below. Nothing else needs to change.
    ============================================================ */
 (function () {
@@ -34,12 +42,9 @@
 
   var FREE_DELIVERY_AREA = 'Nairobi';  // free delivery applies here
   var DEPOSIT_PERCENT = 50;
-  var DAYS_AHEAD = 21;                 // how many days the delivery day list shows
   var FALLBACK_PHONE = '254726796860'; // only used if the button has no wa.me link
 
-  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
-                'August', 'September', 'October', 'November', 'December'];
+  var D = window.SYIMI_DELIVERY;       // the delivery rules (js/delivery-rules.js); may be missing
 
   /* ---------------- WORDING — edit the sentences here ---------------- */
   var W = {
@@ -52,20 +57,19 @@
     areaPlaceholder: 'For example, Kilimani',
     areaError: 'Enter your area or estate so we can confirm delivery.',
     dayLabel: 'Preferred delivery day',
-    dayPlaceholder: 'Choose a day',
+    today: 'Today',
     tomorrow: 'Tomorrow',
     dayError: 'Choose the day you would like your lamp delivered.',
+    timeError: 'Choose a time of day.',
+    dayChanged: 'The times have been updated. Please check your day and time.',
     timeLabel: 'Time of day',
-    timeAny: 'Any time',
-    timeMorning: 'Morning',
-    timeAfternoon: 'Afternoon',
     payLegend: 'Payment',
     payFull: 'Pay in full',
     payFullSub: 'by M-Pesa',
     payDeposit: DEPOSIT_PERCENT + '% deposit',
     payDepositSub: 'Balance on delivery',
     sumDeliveryIn: 'Free delivery',
-    sumDeliveryOut: 'Delivery quoted before you pay',
+    sumDeliveryOut: 'Small delivery cost, agreed on WhatsApp',
     sumPayNow: 'Pay now',
     sumPayNowFull: 'in full',
     sumPayNowDeposit: DEPOSIT_PERCENT + '% deposit',
@@ -73,7 +77,30 @@
     submit: 'Continue to WhatsApp',
     reassure: 'Nothing is charged here. We confirm on WhatsApp.',
 
-    // The message that opens in WhatsApp.
+    // The delivery line, on the product page and in the dialog.
+    // Never mention how long anything takes to make, and never use words like
+    // quick, fast, ready now or in stock.
+    //   sameDay:    we may be able to deliver today
+    //   madeToOrder: Penumbra
+    // Returns { lead: the bold start, rest: the sentences after it }.
+    line: function (o) {
+      var confirm = 'We confirm your day and time on WhatsApp.';
+      if (o.sameDay) {
+        return { lead: 'We may be able to deliver today.',
+                 rest: 'We will confirm the time with you on WhatsApp. Otherwise, earliest delivery: ' + o.earliest + '.' };
+      }
+      if (o.madeToOrder) {
+        return { lead: 'Made to order.',
+                 rest: 'Please allow about ' + o.madeToOrderDays + ' working days. Earliest delivery: ' + o.earliest + '. ' + confirm };
+      }
+      return { lead: 'Earliest delivery: ' + o.earliest + '.', rest: confirm };
+    },
+    // Outside Nairobi there is no day to pick.
+    lineOut: 'Outside Nairobi, delivery is organized at a small cost, agreed on WhatsApp because it depends on distance. We confirm the exact location and the earliest date with you there.',
+    // If the delivery rules could not load.
+    lineNoRules: 'We confirm your delivery day and time with you on WhatsApp.',
+
+    // The message that opens in WhatsApp. The last lines are for SYIMI to read at a glance.
     message: function (o) {
       var lines = [
         'Hi SYIMI, I would like to order the ' + o.name + (o.price ? ', ' + o.price : '') + '.',
@@ -86,11 +113,16 @@
       } else {
         lines.push(o.total ? 'Payment: ' + o.price + ' in full by M-Pesa.' : 'Payment: in full by M-Pesa.');
       }
-      if (o.inside) {
+      if (o.inside && o.when) {
         lines.push('Preferred delivery: ' + o.when + '.');
+        if (o.sameDay) lines.push('This is a same-day request.');
+      } else if (o.inside) {
+        lines.push('Please confirm the earliest delivery date and time.');
       } else {
         lines.push('Please send the delivery cost and the earliest delivery date.');
       }
+      if (o.stamp) lines.push('Order placed: ' + o.stamp + '.');
+      if (o.status) lines.push('Lamp: ' + o.status + '.');
       return lines.join('\n');
     }
   };
@@ -139,7 +171,8 @@
     '.sy-input::placeholder{color:rgba(28,22,19,.45)}' +
     '.sy-input[aria-invalid="true"]{border-color:#a12a1a}' +
     'select.sy-input{padding-right:8px}' +
-    '.sy-row{display:grid;grid-template-columns:1.5fr 1fr;gap:8px}' +
+    // day and time one under the other: the time windows are too long to share a line on a phone
+    '.sy-row{display:grid;grid-template-columns:1fr;gap:10px}' +
     '.sy-row>div{display:grid;gap:6px;min-width:0}' +
     '.sy-error{margin:0;font-size:.76rem;color:#a12a1a;line-height:1.3}' +
     '.sy-error:empty{display:none}' +
@@ -156,6 +189,10 @@
     '.sy-opt-text{display:grid;gap:1px;min-width:0}' +
     '.sy-opt-text strong{font-weight:600}' +
     '.sy-opt-text small{font-size:.72rem;color:rgba(28,22,19,.62)}' +
+
+    // the delivery line under the day and time
+    '.sy-note{margin:0;font-size:.78rem;line-height:1.45;color:rgba(28,22,19,.7)}' +
+    '.sy-note strong{font-weight:600;color:var(--ink,#1c1613)}' +
 
     // what you pay: one short line of facts
     '.sy-sum{background:var(--paper-dim,#e8dfd0);border-radius:2px 12px 2px 12px;padding:9px 13px;margin:0;' +
@@ -184,14 +221,10 @@
     return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
   }
 
-  // "Saturday 7 November" (built by hand so the weekday is always right)
-  function longDate(d) {
-    return DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()];
-  }
-
   /* ---------------- the dialog (built the first time it is needed) ---------------- */
-  var dlg, form, areaInput, dayInput, dayField, errorEl, dayErrorEl, sumEl, thumbEl, titleSubEl;
+  var dlg, form, areaInput, dayInput, timeInput, dayField, noteEl, errorEl, dayErrorEl, sumEl, thumbEl, titleSubEl;
   var current = null;   // the lamp being ordered
+  var plan = null;      // its delivery days and windows (null if the rules could not load)
   var opener = null;    // the button that opened the dialog
 
   function build() {
@@ -227,13 +260,10 @@
               '<div><label class="sy-lab" for="sy-day">' + W.dayLabel + '</label>' +
                 '<select class="sy-input" id="sy-day" name="day" aria-describedby="sy-day-error"></select></div>' +
               '<div><label class="sy-lab" for="sy-time">' + W.timeLabel + '</label>' +
-                '<select class="sy-input" id="sy-time" name="time">' +
-                  '<option value="">' + W.timeAny + '</option>' +
-                  '<option value="morning">' + W.timeMorning + '</option>' +
-                  '<option value="afternoon">' + W.timeAfternoon + '</option>' +
-                '</select></div>' +
+                '<select class="sy-input" id="sy-time" name="time"></select></div>' +
             '</div>' +
             '<p class="sy-error" id="sy-day-error" role="alert"></p></div>' +
+          '<p class="sy-note" id="sy-note" aria-live="polite"></p>' +
           '<fieldset class="sy-field"><legend class="sy-legend">' + W.payLegend + '</legend>' +
             '<div class="sy-opts">' +
               '<label class="sy-opt"><input type="radio" name="pay" value="full" checked><span class="sy-dot"></span><span class="sy-opt-text"><strong>' + W.payFull + '</strong><small>' + W.payFullSub + '</small></span></label>' +
@@ -251,6 +281,8 @@
     form = dlg.querySelector('form');
     areaInput = dlg.querySelector('#sy-area');
     dayInput = dlg.querySelector('#sy-day');
+    timeInput = dlg.querySelector('#sy-time');
+    noteEl = dlg.querySelector('#sy-note');
     dayField = dlg.querySelector('#sy-day-field');
     errorEl = dlg.querySelector('#sy-error');
     dayErrorEl = dlg.querySelector('#sy-day-error');
@@ -261,7 +293,12 @@
     form.addEventListener('change', refresh);
     // an error goes away as soon as the person fixes the field
     areaInput.addEventListener('input', function () { errorEl.textContent = ''; areaInput.removeAttribute('aria-invalid'); });
-    dayInput.addEventListener('change', function () { dayErrorEl.textContent = ''; dayInput.removeAttribute('aria-invalid'); });
+    dayInput.addEventListener('change', function () {
+      dayErrorEl.textContent = '';
+      dayInput.removeAttribute('aria-invalid');
+      fillTimes();
+    });
+    timeInput.addEventListener('change', function () { dayErrorEl.textContent = ''; timeInput.removeAttribute('aria-invalid'); });
     dlg.querySelector('[data-close]').addEventListener('click', function () { dlg.close(); });
 
     // Close on a click on the dim background, but not when a text selection
@@ -278,17 +315,69 @@
     form.addEventListener('submit', onSubmit);
   }
 
-  // The next few days, starting tomorrow.
-  function fillDays() {
-    var html = '<option value="">' + W.dayPlaceholder + '</option>';
-    var d = new Date();
-    for (var i = 1; i <= DAYS_AHEAD; i++) {
-      var n = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i);
-      var label = longDate(n);
-      var short = DAYS[n.getDay()].slice(0, 3) + ' ' + n.getDate() + ' ' + MONTHS[n.getMonth()].slice(0, 3);
-      html += '<option value="' + esc(label) + '">' + (i === 1 ? W.tomorrow + ', ' : '') + esc(short) + '</option>';
-    }
+  // The delivery rules for this lamp, or null if they cannot be used. Whatever
+  // goes wrong here, ordering still works: the dialog just asks for the date on WhatsApp.
+  function planFor(info) {
+    try { return D && info.lampId ? D.compute(info.lampId) : null; } catch (e) { return null; }
+  }
+
+  // "Today, Wed 9 Dec" / "Tomorrow, Thu 10 Dec" / "Fri 11 Dec"
+  function dayText(d) {
+    return (d.relative === 'today' ? W.today + ', ' : d.relative === 'tomorrow' ? W.tomorrow + ', ' : '') + d.short;
+  }
+
+  // Only valid days are listed, and the earliest one is already chosen.
+  function fillDays(keep) {
+    var html = '';
+    if (plan) plan.days.forEach(function (d) {
+      html += '<option value="' + esc(d.iso) + '">' + esc(dayText(d)) + '</option>';
+    });
     dayInput.innerHTML = html;
+    pick(dayInput, keep);
+    fillTimes();
+  }
+
+  // Chooses the option with this value, or the first one (the earliest).
+  function pick(select, value) {
+    select.selectedIndex = 0;
+    if (!value) return;
+    for (var i = 0; i < select.options.length; i++) {
+      if (select.options[i].value === value) { select.selectedIndex = i; return; }
+    }
+  }
+
+  function dayFor(iso) {
+    if (!plan) return null;
+    for (var i = 0; i < plan.days.length; i++) if (plan.days[i].iso === iso) return plan.days[i];
+    return null;
+  }
+
+  // The windows still possible on the chosen day. Keeps the person's choice if
+  // it is still there, otherwise the earliest one.
+  function fillTimes(keep) {
+    var d = dayFor(dayInput.value);
+    var was = keep || timeInput.value;
+    var html = '';
+    if (d) d.windows.forEach(function (w) {
+      html += '<option value="' + esc(w.id) + '">' + esc(w.label) + '</option>';
+    });
+    timeInput.innerHTML = html;
+    pick(timeInput, was);
+    refresh();
+  }
+
+  // The earliest-delivery line for the current lamp, as HTML for the dialog.
+  function lineHtml(p) {
+    var l = W.line(lineData(p));
+    return '<strong>' + esc(l.lead) + '</strong> ' + esc(l.rest);
+  }
+  function lineData(p) {
+    return {
+      sameDay: p.sameDay,
+      madeToOrder: p.status === D.status.madeToOrder,
+      madeToOrderDays: p.madeToOrderDays,
+      earliest: p.earliest.label
+    };
   }
 
   function zone() { return form.elements.zone.value; }
@@ -301,9 +390,10 @@
     Array.prototype.forEach.call(form.querySelectorAll('.sy-opt'), function (l) {
       l.classList.toggle('is-on', l.querySelector('input').checked);
     });
-    dayField.hidden = zone() !== 'in';
-
     var inside = zone() === 'in';
+    dayField.hidden = !inside || !plan;
+    noteEl.innerHTML = !inside ? esc(W.lineOut) : plan ? lineHtml(plan) : esc(W.lineNoRules);
+
     var total = current && amountOf(current.price);
     var dep = total ? Math.round(total * DEPOSIT_PERCENT / 100) : 0;
     var rows = '<span class="' + (inside ? 'is-free' : '') + '"><b>' + (inside ? W.sumDeliveryIn : W.sumDeliveryOut) + '</b></span>';
@@ -346,13 +436,27 @@
     var area = areaInput.value.trim().replace(/\s+/g, ' ');
     if (area.length < 2) return fail(areaInput, errorEl, W.areaError);
 
-    // delivery day and time of day (Nairobi orders only)
-    var when = '';
-    if (inside) {
-      var day = dayInput.value;
-      if (!day) return fail(dayInput, dayErrorEl, W.dayError);
-      var time = form.elements.time.value;
-      when = day + (time ? ', ' + time : '');
+    // delivery day and time window (Nairobi orders only). The rules are run
+    // again now, because the dialog may have been open a while: a window that
+    // has just passed is never sent.
+    var when = '', sameDay = false;
+    if (inside && plan) {
+      var chosenDay = dayInput.value, chosenTime = timeInput.value;
+      var fresh = planFor(current);
+      var stillOk = false;
+      if (fresh) fresh.days.forEach(function (d) {
+        if (d.iso === chosenDay) d.windows.forEach(function (w) { if (w.id === chosenTime) stillOk = true; });
+      });
+      if (!fresh || !stillOk) {
+        plan = fresh;
+        fillDays();
+        return fail(dayInput, dayErrorEl, plan ? W.dayChanged : W.dayError);
+      }
+      plan = fresh;
+      var day = dayFor(chosenDay), win = null;
+      day.windows.forEach(function (w) { if (w.id === chosenTime) win = w; });
+      when = day.label + ', ' + win.label;
+      sameDay = day.relative === 'today';
     }
 
     var deposit = paysDeposit();
@@ -372,6 +476,9 @@
       place: place,
       inside: inside,
       when: when,
+      sameDay: sameDay,
+      stamp: plan ? plan.now.stamp : '',
+      status: plan ? plan.status : '',
       deposit: deposit,
       depositAmount: total ? ksh(dep) : '',
       balanceAmount: total ? ksh(total - dep) : ''
@@ -380,6 +487,44 @@
     dlg.close();
     openWhatsApp(url);
   }
+
+  /* ---------------- the delivery line on the product page ---------------- */
+  // One extra row in the panel under the price: "Earliest delivery: ...".
+  // It is added here, so the product pages only need the script tags. It is
+  // worked out again every minute and when the page comes back into view, so
+  // it never goes out of date while the page is open. On a Sold lamp there is
+  // no order button, so nothing is added.
+  var CALENDAR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+
+  function showProductLine() {
+    if (!D) return;
+    var terms = document.querySelector('.product-meta .order-terms');
+    var btn = document.querySelector('.product-meta .hero-actions [data-whatsapp-order]');
+    if (!terms || !btn || terms.hidden) return;
+    var info = productInfo(btn);
+    var p = planFor(info);
+    var row = terms.querySelector('.order-terms-when');
+    if (!p) { if (row) row.remove(); return; }
+    var l = W.line(lineData(p));
+    if (!row) {
+      row = document.createElement('li');
+      row.className = 'order-terms-when';
+      row.innerHTML = '<span class="order-terms-icon">' + CALENDAR_ICON + '</span><span></span>';
+      // after the delivery cost row, before the payment row
+      terms.insertBefore(row, terms.children[1] || null);
+    }
+    row.lastChild.innerHTML = '<strong>' + esc(l.lead) + '</strong> ' + esc(l.rest);
+  }
+  function startProductLine() {
+    showProductLine();
+    setInterval(showProductLine, 60000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) showProductLine(); });
+    // if the phone's clock was found to be wrong, show the corrected line
+    if (D && D.clockReady && D.clockReady.then) D.clockReady.then(showProductLine);
+  }
+  // Wait for the page to finish, so a Sold lamp (which availability.js sets up then) is left alone.
+  if (document.readyState === 'complete') startProductLine();
+  else document.addEventListener('DOMContentLoaded', startProductLine);
 
   /* ---------------- take over the order button ---------------- */
   function productInfo(btn) {
@@ -400,7 +545,11 @@
     var link = btn.getAttribute('href') || '';
     var phone = (link.match(/wa\.me\/(\d+)/) || [])[1] || FALLBACK_PHONE;
     var img = document.querySelector('.main-photo img, .product-detail img');
+    // "haven-beige": from the button, or from the page's file name
+    var lampId = btn.getAttribute('data-price-key') ||
+      ((location.pathname.match(/([^\/]+)\.html?$/) || [])[1] || '');
     return {
+      lampId: lampId,
       name: (name || '').replace(/\s+/g, ' ').trim(),
       price: (price || '').trim(),
       phone: phone,
@@ -435,8 +584,8 @@
     dayErrorEl.textContent = '';
     areaInput.removeAttribute('aria-invalid');
     dayInput.removeAttribute('aria-invalid');
-    fillDays();                                  // the day is chosen fresh for each order
-    form.elements.time.value = '';
+    plan = planFor(info);                        // the days and times are worked out fresh for each order
+    fillDays();
 
     // earlier answers on this device
     var savedArea = safeGet('syimi-order-area');
