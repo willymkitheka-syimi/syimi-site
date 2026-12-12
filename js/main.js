@@ -51,13 +51,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Sticky mobile order bar: show once the main order button scrolls out of view
+  // Sticky mobile order bar: show only once the main order button has scrolled
+  // up out of view, meaning the person has read past it. While the button is
+  // still below the screen (top of the page, before scrolling) the bar stays
+  // hidden, so it doesn't appear before the person has seen the lamp.
   const stickyBar = document.querySelector('.sticky-order-bar');
   const mainOrderBtn = document.querySelector('.product-meta .hero-actions [data-whatsapp]');
   if (stickyBar && mainOrderBtn && 'IntersectionObserver' in window) {
     const ctaObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        stickyBar.classList.toggle('is-visible', !entry.isIntersecting);
+        const scrolledPast = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        stickyBar.classList.toggle('is-visible', scrolledPast);
       });
     }, { threshold: 0 });
     ctaObserver.observe(mainOrderBtn);
