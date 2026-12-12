@@ -8,7 +8,7 @@
    What "Sold" does for that lamp:
      - a small "Sold" tag on its cards, its page and the
        "You might also like" list
-     - the Order on WhatsApp button becomes a disabled "Sold" button
+     - the "I’d like to order" button becomes a disabled "Sold" button
      - the delivery and payment lines under the price are hidden
      - the page says the color has been taken, with a "See available
        colors" button and a "Join the waitlist" button (WhatsApp)
@@ -164,7 +164,7 @@ window.SYIMI_DELIVERY_SETTINGS = {
     var kind = meta.querySelector(".kind");
     if (kind) kind.appendChild(el("span", "card-tag card-tag--sold card-tag--inline", W.sold));
 
-    // Order on WhatsApp -> disabled Sold button
+    // "I’d like to order" -> disabled Sold button
     meta.querySelectorAll(".hero-actions [data-whatsapp]").forEach(function (btn) {
       var sold = el("button", "btn btn-primary btn-sold", W.sold);
       sold.type = "button";
