@@ -1607,3 +1607,15 @@ section.tight.listing-section { padding-top: 28px; }
 @media (prefers-reduced-motion: reduce) {
   .hero .hero-slider { animation: none; }
 }
+
+/* ============================================================
+   Lamp pages on phones: less empty space above the photo.
+   The breadcrumb row was surrounded by about 100px of padding and gaps,
+   which pushed the photo, price and order button down the screen.
+   Phones only (up to 640px wide). Computers and tablets are unchanged.
+   ============================================================ */
+@media (max-width: 640px) {
+  section.tight.product-detail { padding-top: 14px; }   /* was 44px */
+  .product-detail .wrap { gap: 20px; }                  /* was 36px, between breadcrumb, photo and details */
+  .product-detail .breadcrumb { margin-bottom: 0; }     /* was 22px */
+}
