@@ -15,9 +15,9 @@
      - the page stays live with all its photos
    ============================================================ */
 window.SYIMI_AVAILABILITY = {
-  "penumbra-black":    "Sold",   // "Available" or "Sold"
+  "penumbra-black": "Sold",   // "Available" or "Sold"
   "penumbra-offwhite": "Available",   // "Available" or "Sold"
-  "penumbra-beige":    "Available"    // "Available" or "Sold"
+  "penumbra-beige": "Available"    // "Available" or "Sold"
 };
 
 /* ============================================================
@@ -43,16 +43,16 @@ window.SYIMI_DELIVERY_SETTINGS = {
   //    counts as "Shade to prepare". Penumbra is always made to order,
   //    so it is not listed.
   shades: {
-    "haven-beige":        "Shade to prepare",
-    "haven-charcoalgrey": "Shade to prepare",
-    "haven-lightslategrey": "Shade to prepare",
-    "haven-oatmeal":      "Shade to prepare",
-    "haven-offwhite":     "Shade to prepare",
-    "subira-beige":       "Shade to prepare",
-    "subira-charcoalgrey": "Shade to prepare",
-    "subira-oatmeal":     "Shade to prepare",
-    "subira-offwhite":    "Shade to prepare",
-    "subira-slategrey":   "Shade to prepare"
+    "haven-beige": "Shade on hand",
+    "haven-charcoalgrey": "Shade on hand",
+    "haven-lightslategrey": "Shade on hand",
+    "haven-oatmeal": "Shade on hand",
+    "haven-offwhite": "Shade on hand",
+    "subira-beige": "Shade on hand",
+    "subira-charcoalgrey": "Shade on hand",
+    "subira-oatmeal": "Shade on hand",
+    "subira-offwhite": "Shade on hand",
+    "subira-slategrey": "Shade on hand"
   },
 
   // 2. AWAY.  The last day you are away, as "YYYY-MM-DD". Delivery then
@@ -76,14 +76,14 @@ window.SYIMI_DELIVERY_SETTINGS = {
   // ---- Rarely changed ----
 
   sameDayAfternoonBefore: "10:00",   // ordered before this: today's Afternoon and Evening
-  sameDayEveningBefore:   "12:00",   // ordered before this: today's Evening only
+  sameDayEveningBefore: "12:00",   // ordered before this: today's Evening only
   penumbraWorkingDays: 3,            // Penumbra: working days after the order day
 
   // The three delivery windows, as [start hour, end hour] on a 24-hour clock.
   windows: {
-    morning:   [9, 12],
+    morning: [9, 12],
     afternoon: [12, 16],
-    evening:   [16, 19]
+    evening: [16, 19]
   }
 };
 
@@ -99,9 +99,9 @@ window.SYIMI_DELIVERY_SETTINGS = {
 
   // The lamps that exist only once. The color is the name used on the page.
   var LAMPS = {
-    "penumbra-black":    { color: "Black",     url: "products/penumbra-black.html" },
+    "penumbra-black": { color: "Black", url: "products/penumbra-black.html" },
     "penumbra-offwhite": { color: "Off-white", url: "products/penumbra-offwhite.html" },
-    "penumbra-beige":    { color: "Beige",     url: "products/penumbra-beige.html" }
+    "penumbra-beige": { color: "Beige", url: "products/penumbra-beige.html" }
   };
 
   /* ---------------- WORDING — edit the sentences here ---------------- */
