@@ -118,6 +118,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const revealEls = document.querySelectorAll('.reveal');
   if (revealEls.length) {
     if ('IntersectionObserver' in window) {
+      // Reveal ahead of the scroll: anything within one screen-height below the
+      // viewport is already shown, so there is always at least one more row of
+      // cards loaded under the one being looked at (never a blank band that looks
+      // like the end of the page), and on arrival the first two rows are in.
       const io = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -125,8 +129,18 @@ document.addEventListener('DOMContentLoaded', () => {
             io.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.15 });
+      }, { threshold: 0, rootMargin: '0px 0px ' + Math.max(window.innerHeight, 600) + 'px 0px' });
       revealEls.forEach(el => io.observe(el));
+      // Belt and braces: anything on the first screen is revealed straight away,
+      // even if the observer is slow to report on a page that opens part-way down.
+      requestAnimationFrame(() => {
+        revealEls.forEach(el => {
+          if (el.getBoundingClientRect().top < window.innerHeight) {
+            el.classList.add('revealed');
+            io.unobserve(el);
+          }
+        });
+      });
     } else {
       revealEls.forEach(el => el.classList.add('revealed'));
     }

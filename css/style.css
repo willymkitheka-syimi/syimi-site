@@ -2015,3 +2015,30 @@ body.page-glow .site-header {
 
 /* "Lamps to start with": the delivery line under each price */
 .product-card .card-delivery { margin: 6px 0 0; font-size: 0.8rem; line-height: 1.35; color: var(--mahogany); }
+
+/* ============================================================
+   Floor lamps page: tighter intro so the first lamp cards peek in
+   above the fold. When the cards are partly visible, people can see
+   the page is meant to be scrolled. Only spacing is changed here (no
+   wording, no font sizes). Placed at the very end so it wins over the
+   earlier .worth-note rules.
+   ============================================================ */
+section.tight.listing-section { padding-top: 14px; }                 /* was 28px */
+.listing-section .worth-note { margin: 24px 0 30px; }                /* was 30-56px above, 44-76px below */
+.listing-section .worth-note .worth-note__lead::before { margin-bottom: 16px; }   /* was 18-26px */
+.listing-section .worth-note__body > p { line-height: 1.6; margin-bottom: 0.8em; }  /* was 1.7 and 1.15em */
+.listing-section .worth-note__body > .worth-note__lede { margin-bottom: 1.1em; }    /* was 1.6em */
+.listing-section .worth-note__finale { margin-top: 18px; }           /* was 26-38px */
+.listing-section .worth-note__finale::before { margin-bottom: 14px; }             /* was 22-30px */
+.listing-section .worth-note__body .worth-note__stress { margin-bottom: 0.4em; }  /* was 0.7em */
+
+@media (max-width: 900px) {
+  section.tight.listing-section { padding-top: 4px; }                  /* was 28px */
+  .listing-section .worth-note { row-gap: 10px; margin: 12px 0 12px; }   /* was 20px gap, 26px above, 46px below */
+  .listing-section .worth-note .worth-note__lead::before { margin-bottom: 12px; }   /* was 28px */
+  .listing-section .worth-note__body > p { line-height: 1.5; margin-bottom: 0.6em; }
+  .listing-section .worth-note__body > .worth-note__lede { margin-bottom: 0.85em; }  /* was 1.9em */
+  .listing-section .worth-note__finale { margin-top: 12px; }           /* was 26px */
+  .listing-section .worth-note__finale::before { margin-bottom: 10px; }             /* was 24px */
+  .listing-section .worth-note__body .worth-note__stress { margin-bottom: 0.3em; }
+}
