@@ -1024,91 +1024,142 @@ section.tight.listing-section { padding-top: 28px; }
 }
 
 /* ============================================================
-   Floor lamps page: "worth it" message under the title.
-   Editorial two-column on desktop (statement left, reasoning right),
-   one calm column on phones. Order of weight: refined heading, lede,
-   reasoning in regular weight, then the closing lines in italic serif
-   under a short brass hairline. Two brass details, nothing boxed.
+   Floor lamps page: opening statement.
+   Quiet, editorial, generous. Two columns on desktop: the headline
+   sits on the left with a short brass rule above it, the reasoning
+   unfolds on the right in four calm steps:
+     1. the promise, in large serif (two lines, the second softer)
+     2. the lead-in sentence
+     3. three hairline-ruled lines, one idea each
+     4. the closing line, with "The result?" set as a small label
+   Lots of air between steps, very little ornament.
+
+   The block is as tall as the first screen minus --peek, so only the
+   tops of the first lamp cards show at the bottom. That small strip
+   says "there is more, scroll".
    ============================================================ */
+section.tight.listing-section.listing-section--statement { padding-top: 0; }
 .worth-note {
-  --worth-brass: #ac8555;      /* the rule above the heading */
-  --worth-hair: #c9b08c;       /* the lighter hairline above the closing lines */
-  --worth-bronze: #8d603e;     /* the last line */
+  --worth-brass: #ac8555;      /* rules and the small label */
+  --worth-bronze: #8d603e;     /* the closing line */
+  --worth-soft: rgba(28, 22, 19, 0.7);
+  --worth-hair: rgba(28, 22, 19, 0.13);
+  --hdr: 75px;                 /* sticky header, including its border */
+  --peek: 92px;                /* how much of the first lamp row shows on arrival */
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  column-gap: clamp(36px, 6vw, 88px);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  column-gap: clamp(48px, 8vw, 128px);
   align-items: start;
-  margin: clamp(30px, 4vw, 56px) 0 clamp(44px, 5vw, 76px);
-}
-.worth-note .worth-note__lead::before {
-  content: "";
-  display: block;
-  width: 52px;
-  height: 1px;
-  background: var(--worth-brass);
-  margin-bottom: clamp(18px, 2vw, 26px);
+  align-content: center;
+  box-sizing: border-box;
+  padding: clamp(36px, 6vh, 72px) 0 clamp(44px, 7vh, 80px);
+  min-height: min(860px, calc(100vh - var(--hdr) - var(--peek)));
+  min-height: min(860px, calc(100svh - var(--hdr) - var(--peek)));
 }
 .worth-note .worth-note__lead {
-  font-size: clamp(2.35rem, 3.4vw, 3rem);
+  margin: 0;
+  font-size: clamp(2.6rem, 4.4vw, 3.9rem);
   font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.016em;
-  max-width: 15ch;
+  line-height: 1.04;
+  letter-spacing: -0.024em;
+  max-width: 9ch;
   color: var(--ink);
   text-wrap: balance;
 }
-.worth-note__body { padding-top: 0.4em; max-width: 58ch; }
-.worth-note__body p {
-  font-size: 1rem;
-  line-height: 1.7;
-  letter-spacing: -0.006em;
-  color: rgba(28, 22, 19, 0.86);
-  margin: 0 0 1.15em;
-}
-/* the promise: a touch larger and fully dark */
-.worth-note__body .worth-note__lede {
-  font-size: clamp(1.06rem, 1.3vw, 1.18rem);
-  line-height: 1.55;
-  letter-spacing: -0.008em;
-  color: var(--ink);
-  margin-bottom: 1.6em;
-}
-/* no bold: the reasoning reads as one even voice */
-.worth-note__body .worth-note__point { font-weight: inherit; color: inherit; }
-/* closing lines: a short brass hairline, then italic serif */
-.worth-note__finale { margin-top: clamp(26px, 3vw, 38px); }
-.worth-note__finale::before {
+.worth-note .worth-note__lead::before {          /* the short brass rule above the headline */
   content: "";
   display: block;
-  width: 104px;
+  width: 44px;
   height: 1px;
-  background: var(--worth-hair);
-  margin-bottom: clamp(22px, 2.6vw, 30px);
+  background: var(--worth-brass);
+  margin-bottom: clamp(18px, 3vh, 30px);
 }
-.worth-note__body .worth-note__stress {
-  font-family: var(--font-display);
+.worth-note .worth-note__lead em {
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(1.3rem, 1.8vw, 1.55rem);
-  line-height: 1.32;
-  letter-spacing: -0.008em;
-  color: var(--ink);
-  max-width: 26ch;
-  margin: 0 0 0.7em;
-  text-wrap: balance;
+  color: var(--mahogany);
 }
+.worth-note__body { padding-top: clamp(4px, 1.2vw, 18px); max-width: 36rem; }
+.worth-note__body p { margin: 0; text-wrap: pretty; }
+
+/* 1. the promise: large serif, second line softer */
+.worth-note__body .worth-note__lede {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.25vw, 2rem);
+  line-height: 1.22;
+  letter-spacing: -0.016em;
+  color: var(--ink);
+}
+.worth-note__lede span { display: block; }
+.worth-note__lede-b {
+  margin-top: 0.55em;
+  font-style: italic;
+  font-size: 0.74em;
+  line-height: 1.4;
+  letter-spacing: -0.008em;
+  color: var(--worth-soft);
+  max-width: 28ch;
+}
+
+/* 2 and 3. the lead-in, then three ruled lines */
+.worth-note__detail { margin-top: clamp(28px, 4.6vh, 52px); }
+.worth-note__body .worth-note__intro {
+  font-size: 1.02rem;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+  font-weight: 500;
+  color: var(--ink);
+  max-width: 34ch;
+}
+.worth-note__list {
+  list-style: none;
+  margin: clamp(14px, 2.2vh, 20px) 0 0;
+  padding: 0;
+  border-bottom: 1px solid var(--worth-hair);
+}
+.worth-note__list li {
+  padding: clamp(10px, 1.6vh, 14px) 0;
+  border-top: 1px solid var(--worth-hair);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  letter-spacing: -0.004em;
+  color: var(--worth-soft);
+  text-wrap: pretty;
+}
+.worth-note__body .worth-note__hand {
+  margin-top: clamp(14px, 2.2vh, 20px);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: var(--worth-bronze);
+}
+
+/* 4. the closing line, with a small label above it */
 .worth-note__body .worth-note__close {
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(1.02rem, 1.25vw, 1.12rem);
-  line-height: 1.45;
-  letter-spacing: 0;
+  font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+  line-height: 1.3;
+  letter-spacing: -0.012em;
   color: var(--worth-bronze);
-  max-width: 36ch;
-  margin: 0;
+  max-width: 30ch;
+  margin-top: clamp(28px, 5vh, 56px);
   text-wrap: balance;
 }
+.worth-note__q {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--worth-brass);
+}
+
 /* The statement opens the page. The "Floor lamps" title stays in the page
    for screen readers and search engines, just not drawn. */
 .section-head--sr-phone {
@@ -1120,44 +1171,56 @@ section.tight.listing-section { padding-top: 28px; }
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+/* Gentle entrance: each part rises in turn. Switched off for people who
+   ask their device for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .worth-note__lead,
+  .worth-note__lede,
+  .worth-note__detail,
+  .worth-note__close { animation: worthRise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .worth-note__lead   { animation-delay: 0.05s; }
+  .worth-note__lede   { animation-delay: 0.2s; }
+  .worth-note__detail { animation-delay: 0.38s; }
+  .worth-note__close  { animation-delay: 0.58s; }
+}
+@keyframes worthRise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
 @media (max-width: 900px) {
-  /* Tablets and phones: one column, the same hierarchy, a little more air. */
+  /* Tablets and phones: one column, the same order and the same air. */
   .worth-note {
+    --peek: 60px;
     grid-template-columns: 1fr;
-    row-gap: 20px;
-    margin: 26px 0 46px;
+    row-gap: clamp(28px, 5vh, 44px);
+    padding: clamp(36px, 7vh, 64px) 0 clamp(40px, 7vh, 64px);
+    min-height: min(920px, calc(100vh - var(--hdr) - var(--peek)));
+    min-height: min(920px, calc(100svh - var(--hdr) - var(--peek)));
   }
   .worth-note .worth-note__lead {
-    font-size: clamp(1.9rem, 9.1vw, 2.25rem);
-    line-height: 1.08;
+    font-size: clamp(2.3rem, 11vw, 3.3rem);
     max-width: none;
   }
-  .worth-note .worth-note__lead::before { margin-bottom: 28px; }
   .worth-note__body { padding-top: 0; max-width: 34rem; }
-  .worth-note__body p {
-    font-size: 0.95rem;
-    line-height: 1.65;
-    margin: 0 0 1.2em;
-  }
-  .worth-note__body .worth-note__lede {
-    font-size: 1.02rem;
-    line-height: 1.6;
-    margin-bottom: 1.9em;
-  }
-  .worth-note__finale { margin-top: 26px; }
-  .worth-note__finale::before { margin-bottom: 24px; }
-  .worth-note__body .worth-note__stress { font-size: 1.3rem; line-height: 1.32; margin-bottom: 0.55em; }
-  .worth-note__body .worth-note__close { font-size: 1rem; max-width: none; }
+  .worth-note__body .worth-note__lede { font-size: clamp(1.3rem, 5.6vw, 1.6rem); }
+  .worth-note__detail { margin-top: clamp(30px, 5vh, 44px); }
+  .worth-note__body .worth-note__close { margin-top: clamp(32px, 5vh, 48px); max-width: none; }
 }
-@media (max-width: 520px) {
-  /* Phones: slightly smaller type, and line breaks tuned to the design. */
-  .worth-note__body p { font-size: 0.9rem; line-height: 1.67; }
-  .worth-note__body .worth-note__lede {
-    font-size: 0.97rem;
-    max-width: 19.5em;      /* breaks after "long-lasting" */
-  }
-  .worth-note__body .worth-note__stress { font-size: 1.22rem; max-width: 12.2em; text-wrap: wrap; }
-  .worth-note__body .worth-note__close { font-size: 0.97rem; }
+
+/* Very short screens (small phones, split-screen, landscape): tighter,
+   so the text and the first strip of lamps can both be seen. */
+@media (max-width: 900px) and (max-height: 700px) {
+  .worth-note { row-gap: 18px; padding: 24px 0 28px; --peek: 44px; }
+  .worth-note .worth-note__lead { font-size: clamp(1.9rem, 8.6vw, 2.4rem); }
+  .worth-note .worth-note__lead::before { margin-bottom: 14px; }
+  .worth-note__body .worth-note__lede { font-size: 1.15rem; }
+  .worth-note__detail { margin-top: 20px; }
+  .worth-note__body .worth-note__intro,
+  .worth-note__list li { font-size: 0.88rem; line-height: 1.5; }
+  .worth-note__list li { padding: 9px 0; }
+  .worth-note__body .worth-note__hand { margin-top: 12px; font-size: 0.82rem; }
+  .worth-note__body .worth-note__close { margin-top: 22px; font-size: 1.1rem; }
+  .worth-note__q { margin-bottom: 8px; }
 }
 
 /* ============================================================
@@ -2016,29 +2079,7 @@ body.page-glow .site-header {
 /* "Lamps to start with": the delivery line under each price */
 .product-card .card-delivery { margin: 6px 0 0; font-size: 0.8rem; line-height: 1.35; color: var(--mahogany); }
 
-/* ============================================================
-   Floor lamps page: tighter intro so the first lamp cards peek in
-   above the fold. When the cards are partly visible, people can see
-   the page is meant to be scrolled. Only spacing is changed here (no
-   wording, no font sizes). Placed at the very end so it wins over the
-   earlier .worth-note rules.
-   ============================================================ */
-section.tight.listing-section { padding-top: 14px; }                 /* was 28px */
-.listing-section .worth-note { margin: 24px 0 30px; }                /* was 30-56px above, 44-76px below */
-.listing-section .worth-note .worth-note__lead::before { margin-bottom: 16px; }   /* was 18-26px */
-.listing-section .worth-note__body > p { line-height: 1.6; margin-bottom: 0.8em; }  /* was 1.7 and 1.15em */
-.listing-section .worth-note__body > .worth-note__lede { margin-bottom: 1.1em; }    /* was 1.6em */
-.listing-section .worth-note__finale { margin-top: 18px; }           /* was 26-38px */
-.listing-section .worth-note__finale::before { margin-bottom: 14px; }             /* was 22-30px */
-.listing-section .worth-note__body .worth-note__stress { margin-bottom: 0.4em; }  /* was 0.7em */
-
-@media (max-width: 900px) {
-  section.tight.listing-section { padding-top: 4px; }                  /* was 28px */
-  .listing-section .worth-note { row-gap: 10px; margin: 12px 0 12px; }   /* was 20px gap, 26px above, 46px below */
-  .listing-section .worth-note .worth-note__lead::before { margin-bottom: 12px; }   /* was 28px */
-  .listing-section .worth-note__body > p { line-height: 1.5; margin-bottom: 0.6em; }
-  .listing-section .worth-note__body > .worth-note__lede { margin-bottom: 0.85em; }  /* was 1.9em */
-  .listing-section .worth-note__finale { margin-top: 12px; }           /* was 26px */
-  .listing-section .worth-note__finale::before { margin-bottom: 10px; }             /* was 24px */
-  .listing-section .worth-note__body .worth-note__stress { margin-bottom: 0.3em; }
-}
+/* Floor lamp listing: photos fill their frame. They are all exactly 2:3, so
+   this only trims a hair when the frame is height-capped on short screens,
+   instead of leaving a pale strip down one side of each photo. */
+.product-grid--tall .product-card .photo-placeholder img { object-fit: cover; }
