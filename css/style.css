@@ -1022,50 +1022,73 @@ section.tight.listing-section { padding-top: 28px; }
 
 /* ============================================================
    Floor lamps page: "worth it" message under the title.
-   Editorial two-column: the statement on the left, the reasoning
-   on the right. No box or rule, just space and type.
+   Editorial two-column on desktop (statement left, reasoning right),
+   a single calm column on phones. One brass rule, one hairline, and
+   a clear order of weight: heading, lede, reasoning, closing lines.
    ============================================================ */
 .worth-note {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  column-gap: clamp(32px, 6vw, 88px);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  column-gap: clamp(36px, 6vw, 88px);
   align-items: start;
-  margin: clamp(28px, 4vw, 52px) 0 clamp(44px, 6vw, 80px);
+  margin: clamp(28px, 4vw, 52px) 0 clamp(40px, 5vw, 72px);
+}
+/* a short brass rule: the one piece of "hardware" detail */
+.worth-note .worth-note__lead::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 1px;
+  background: var(--brass);
+  margin-bottom: clamp(12px, 1.6vw, 20px);
 }
 .worth-note .worth-note__lead {
-  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  font-size: clamp(2rem, 3.1vw, 2.75rem);
   font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: -0.015em;
-  max-width: 14ch;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  max-width: 15ch;
   color: var(--ink);
   text-wrap: balance;
 }
-.worth-note__body { padding-top: 0.5em; }
+.worth-note__body { padding-top: 0.35em; max-width: 58ch; }
 .worth-note__body p {
-  font-size: 1.04rem;
-  line-height: 1.75;
-  color: rgba(28, 22, 19, 0.78);
-  max-width: 50ch;
-  margin: 0 0 1.4em;
+  font-size: 1rem;
+  line-height: 1.72;
+  color: rgba(28, 22, 19, 0.74);
+  margin: 0 0 1.1em;
+}
+/* the promise, in a larger and darker voice than the reasoning below it */
+.worth-note__body .worth-note__lede {
+  font-size: clamp(1.1rem, 1.35vw, 1.22rem);
+  line-height: 1.6;
+  color: var(--ink);
+  margin-bottom: 1.35em;
+}
+/* one quiet emphasis: medium weight, not bold */
+.worth-note__body .worth-note__point { font-weight: 500; color: var(--ink); }
+/* the closing lines sit under a hairline, on the same measure as the text above */
+.worth-note__finale {
+  margin-top: clamp(22px, 2.6vw, 32px);
+  padding-top: clamp(20px, 2.4vw, 28px);
+  border-top: 1px solid var(--line);
 }
 .worth-note__body .worth-note__stress {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(1.4rem, 2vw, 1.65rem);
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.2rem, 1.6vw, 1.4rem);
+  line-height: 1.3;
+  letter-spacing: -0.012em;
   color: var(--ink);
-  max-width: 22ch;
-  margin: 1.6em 0 0.7em;
+  margin: 0 0 0.55em;
   text-wrap: balance;
 }
 .worth-note__body .worth-note__close {
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 400;
-  font-size: 1.3rem;
-  line-height: 1.4;
+  font-size: clamp(1.05rem, 1.3vw, 1.15rem);
+  line-height: 1.45;
   color: var(--mahogany);
   margin: 0;
   text-wrap: balance;
@@ -1082,36 +1105,32 @@ section.tight.listing-section { padding-top: 28px; }
   white-space: nowrap;
 }
 @media (max-width: 760px) {
-  /* Phones: the lamps are the focus, so the message is compact. Small
-     headline, small text, one step up for the key line, tight spacing. */
+  /* Phones: one calm column. Smaller type than desktop, but the same
+     order of weight and enough air that it reads as considered, not crammed. */
   .worth-note {
     grid-template-columns: 1fr;
-    row-gap: 8px;
-    margin: 16px 0 26px;
+    row-gap: 16px;
+    margin: 14px 0 30px;
   }
   .worth-note .worth-note__lead {
-    font-size: 1.45rem;
-    line-height: 1.15;
-    max-width: none;
+    font-size: 1.85rem;
+    line-height: 1.07;
+    max-width: 12ch;
   }
-  .worth-note__body { padding-top: 0; }
+  .worth-note__body { padding-top: 0; max-width: none; }
   .worth-note__body p {
-    font-size: 0.92rem;
-    line-height: 1.58;
-    max-width: none;
-    margin: 0 0 0.5em;
+    font-size: 0.93rem;
+    line-height: 1.6;
+    margin: 0 0 0.85em;
   }
-  .worth-note__body .worth-note__stress {
-    font-size: 1.22rem;
-    line-height: 1.22;
-    max-width: none;
-    margin: 1.2em 0 0.3em;
+  .worth-note__body .worth-note__lede {
+    font-size: 1.04rem;
+    line-height: 1.5;
+    margin-bottom: 1em;
   }
-  .worth-note__body .worth-note__close {
-    font-size: 0.98rem;
-    line-height: 1.4;
-    margin-top: 1.1em;
-  }
+  .worth-note__finale { margin-top: 18px; padding-top: 16px; }
+  .worth-note__body .worth-note__stress { font-size: 1.15rem; margin-bottom: 0.4em; }
+  .worth-note__body .worth-note__close { font-size: 1.05rem; }
 }
 
 /* ============================================================

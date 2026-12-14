@@ -43,8 +43,8 @@
     sameDay: false,
     awayUntil: null,
     closedDates: [],
-    sameDayAfternoonBefore: 10 * 60,   // ordered before 10:00: today's Afternoon and Evening
-    sameDayEveningBefore: 12 * 60,     // ordered before 12:00: today's Evening
+    sameDayAfternoonBefore: 14 * 60,   // ordered before 14:00: today's Afternoon and Evening
+    sameDayEveningBefore: 16 * 60,     // ordered before 16:00: today's Evening (4pm is the only cut-off to next day)
     penumbraWorkingDays: 3,
     windows: { morning: [9, 12], afternoon: [12, 16], evening: [16, 19] }
   };
@@ -170,7 +170,7 @@
 
     var a = parseClock(raw.sameDayAfternoonBefore), e = parseClock(raw.sameDayEveningBefore);
     if (raw.sameDayAfternoonBefore != null) { if (a == null) problems.push('sameDayAfternoonBefore must look like "10:00".'); else S.afternoonCut = a; }
-    if (raw.sameDayEveningBefore != null) { if (e == null) problems.push('sameDayEveningBefore must look like "12:00".'); else S.eveningCut = e; }
+    if (raw.sameDayEveningBefore != null) { if (e == null) problems.push('sameDayEveningBefore must look like "16:00".'); else S.eveningCut = e; }
 
     if (raw.penumbraWorkingDays != null) {
       var p = raw.penumbraWorkingDays;
@@ -244,6 +244,11 @@
       var cuts = { afternoon: S.afternoonCut, evening: S.eveningCut };   // Morning is never same-day
       sameDayWindows = all.filter(function (w) {
         return cuts[w.id] != null && minutes < cuts[w.id] && minutes < w.to * 60;
+      }).map(function (w) {
+        // A window that has already begun (Afternoon, 12:00 to 14:00) is shown as "Now to 4pm", not "12 to 4pm".
+        if (minutes < w.from * 60) return w;
+        return { id: w.id, name: w.name, from: w.from, to: w.to, startedNow: true,
+                 label: w.name + ' (Now to ' + hourText(w.to) + ')' };
       });
     }
 

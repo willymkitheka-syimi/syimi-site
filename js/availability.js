@@ -75,8 +75,8 @@ window.SYIMI_DELIVERY_SETTINGS = {
 
   // ---- Rarely changed ----
 
-  sameDayAfternoonBefore: "10:00",   // ordered before this: today's Afternoon and Evening
-  sameDayEveningBefore: "12:00",   // ordered before this: today's Evening only
+  sameDayAfternoonBefore: "14:00",   // ordered before this: today's Afternoon and Evening (from 12:00 it shows as "Now to 4pm")
+  sameDayEveningBefore: "16:00",   // ordered before this: today's Evening (we confirm on WhatsApp). 4pm is the only cut-off to next day
   penumbraWorkingDays: 3,            // Penumbra: working days after the order day
 
   // The three delivery windows, as [start hour, end hour] on a 24-hour clock.

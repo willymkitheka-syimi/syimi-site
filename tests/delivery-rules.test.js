@@ -9,7 +9,7 @@ const ON = 'Shade on hand', PREP = 'Shade to prepare';
 const base = {
   shades: { 'haven-beige': PREP, 'subira-beige': PREP, 'haven-oatmeal': ON },
   awayUntil: '', closedDates: [], sameDay: true,
-  sameDayAfternoonBefore: '10:00', sameDayEveningBefore: '12:00', penumbraWorkingDays: 3,
+  sameDayAfternoonBefore: '14:00', sameDayEveningBefore: '16:00', penumbraWorkingDays: 3,
   windows: { morning: [9, 12], afternoon: [12, 16], evening: [16, 19] }
 };
 const settings = (o) => Object.assign({}, base, o || {});
@@ -39,17 +39,21 @@ function first(lamp, when, s) {
 const ONHAND = { shades: { 'haven-beige': ON } };
 
 // ---- section 7 ----
-check('on hand, Wed 9 Dec 10:30 -> today Evening request; all windows Thu 10 Dec',
+check('on hand, Wed 9 Dec 10:30 -> today Afternoon and Evening request; all windows Thu 10 Dec',
   first('haven-beige', '2026-12-09 10:30', ONHAND),
-  { sameDay: true, earliest: 'Thu 10 Dec', windows: 'morning+afternoon+evening', todayWindows: 'evening' });
-check('on hand, Wed 9 Dec 15:00 -> Thu 10 Dec, any window',
+  { sameDay: true, earliest: 'Thu 10 Dec', windows: 'morning+afternoon+evening', todayWindows: 'afternoon+evening' });
+check('on hand, Wed 9 Dec 15:00 -> today Evening request; all windows Thu 10 Dec',
   first('haven-beige', '2026-12-09 15:00', ONHAND),
+  { sameDay: true, earliest: 'Thu 10 Dec', windows: 'morning+afternoon+evening', todayWindows: 'evening' });
+check('on hand, Wed 9 Dec 16:00 -> Thu 10 Dec, any window, no same-day',
+  first('haven-beige', '2026-12-09 16:00', ONHAND),
   { sameDay: false, earliest: 'Thu 10 Dec', windows: 'morning+afternoon+evening', todayWindows: '' });
 check('on hand, Sat 19 Dec 09:00 -> Saturday Afternoon and Evening as a request',
   first('haven-beige', '2026-12-19 09:00', ONHAND),
   { sameDay: true, earliest: 'Mon 21 Dec', windows: 'morning+afternoon+evening', todayWindows: 'afternoon+evening' });
-check('on hand, Sat 19 Dec 14:00 -> Mon 21 Dec (Sunday skipped)',
-  first('haven-beige', '2026-12-19 14:00', ONHAND).earliest, 'Mon 21 Dec');
+check('on hand, Sat 19 Dec 14:00 -> Saturday Evening request; Mon 21 Dec next (Sunday skipped)',
+  first('haven-beige', '2026-12-19 14:00', ONHAND),
+  { sameDay: true, earliest: 'Mon 21 Dec', windows: 'morning+afternoon+evening', todayWindows: 'evening' });
 check('on hand, Sun 20 Dec, any time -> Mon 21 Dec, no same-day',
   [first('haven-beige', '2026-12-20 08:00', ONHAND), first('haven-beige', '2026-12-20 15:00', ONHAND)].map((x) => x.earliest + '/' + x.sameDay),
   ['Mon 21 Dec/false', 'Mon 21 Dec/false']);
@@ -80,9 +84,19 @@ check('Friday order: last choice is Thursday of the next week',
 check('Penumbra later than the week: list starts at the earliest date and shows a few more days',
   D.compute('penumbra-beige', { nowMs: at('2026-12-21 12:00'), settings: settings({ closedDates: ['2026-12-25', '2026-12-26'] }) }).days.map((d) => d.short).join(', '),
   'Thu 24 Dec, Mon 28 Dec, Tue 29 Dec, Wed 30 Dec');
-check('same-day at exactly 10:00 -> Evening only; at 12:00 -> none',
-  [first('haven-beige', '2026-12-09 10:00', ONHAND).todayWindows, first('haven-beige', '2026-12-09 12:00', ONHAND).sameDay],
-  ['evening', false]);
+check('same-day: before 14:00 -> Afternoon+Evening; 14:00 to 15:59 -> Evening only; at 16:00 -> none (next day)',
+  [first('haven-beige', '2026-12-09 09:59', ONHAND).todayWindows, first('haven-beige', '2026-12-09 13:59', ONHAND).todayWindows,
+   first('haven-beige', '2026-12-09 14:00', ONHAND).todayWindows, first('haven-beige', '2026-12-09 15:59', ONHAND).todayWindows,
+   first('haven-beige', '2026-12-09 16:00', ONHAND).sameDay],
+  ['afternoon+evening', 'afternoon+evening', 'evening', 'evening', false]);
+const todayLabels = (when) => D.compute('haven-beige', { nowMs: at(when), settings: settings(ONHAND) }).days[0].windows.map((w) => w.label);
+check('before 12:00 the Afternoon reads "12 to 4pm"; from 12:00 to 13:59 it reads "Now to 4pm"; Evening is always "4 to 7pm"',
+  [todayLabels('2026-12-09 11:59'), todayLabels('2026-12-09 12:00'), todayLabels('2026-12-09 13:59'), todayLabels('2026-12-09 14:00')],
+  [['Afternoon (12 to 4pm)', 'Evening (4 to 7pm)'], ['Afternoon (Now to 4pm)', 'Evening (4 to 7pm)'],
+   ['Afternoon (Now to 4pm)', 'Evening (4 to 7pm)'], ['Evening (4 to 7pm)']]);
+check('"Now to 4pm" is only for today: tomorrow still reads "12 to 4pm"',
+  D.compute('haven-beige', { nowMs: at('2026-12-09 12:30'), settings: settings(ONHAND) }).days[1].windows.map((w) => w.label),
+  ['Morning (9am to 12pm)', 'Afternoon (12 to 4pm)', 'Evening (4 to 7pm)']);
 check('same-day is never offered outside Nairobi',
   D.compute('haven-beige', { zone: 'out', nowMs: at('2026-12-09 09:00'), settings: settings(ONHAND) }).sameDay, false);
 check('same-day switched off',
