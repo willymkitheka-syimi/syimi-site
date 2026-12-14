@@ -4,15 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SYIMI Lighting — wooden table lamps and floor lamps, Kenyatta Road, Kiambu</title>
+  <title>SYIMI Lighting — handmade wooden floor lamps in solid mahogany</title>
   <meta name="description"
-    content="SYIMI makes handcrafted wooden floor and table lamps in small batches, from a workshop on Kenyatta Road, Kiambu.">
+    content="SYIMI makes handmade wooden floor lamps from solid mahogany, finished with a cotton linen shade in the colour you choose. Delivery countrywide, free within Nairobi.">
   <link rel="canonical" href="https://syimi.co.ke/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://syimi.co.ke/">
-  <meta property="og:title" content="SYIMI Lighting — wooden table lamps and floor lamps, Kenyatta Road, Kiambu">
+  <meta property="og:title" content="SYIMI Lighting — handmade wooden floor lamps in solid mahogany">
   <meta property="og:description"
-    content="SYIMI makes handcrafted wooden floor and table lamps in small batches, from a workshop on Kenyatta Road, Kiambu.">
+    content="SYIMI makes handmade wooden floor lamps from solid mahogany, finished with a cotton linen shade in the colour you choose. Delivery countrywide, free within Nairobi.">
   <meta property="og:image" content="https://syimi.co.ke/images/hero/haven-beige-main.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
@@ -25,7 +25,7 @@
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
     "name": "SYIMI",
-    "description": "Handcrafted wooden floor and table lamps, made in small batches on Kenyatta Road, Kiambu.",
+    "description": "Handmade wooden floor lamps in solid mahogany, finished with a cotton linen shade.",
     "url": "https://syimi.co.ke/",
     "logo": "https://syimi.co.ke/images/syimi-logo.png",
     "image": "https://syimi.co.ke/images/hero/haven-beige-main.jpg",
@@ -43,16 +43,17 @@
 
 <body>
 
-  <header class="site-header">
+  <header class="site-header site-header--home">
     <div class="wrap">
       <a href="index.html" class="wordmark"><img class="logo-mark" src="images/syimi-logo.png" alt="SYIMI"></a>
-      <nav class="main-nav">
-        <a href="index.html" class="active">Home</a>
+      <nav class="main-nav" id="main-nav">
+        <a href="index.html" class="active" aria-current="page">Home</a>
         <a href="floor-lamps.html">Floor lamps</a>
         <a href="story.html">About SYIMI</a>
         <a href="contact.html">Contact</a>
       </nav>
-      <button class="nav-toggle" aria-label="Toggle menu">
+      <a href="floor-lamps.html" class="btn btn-primary header-cta">Shop now</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-controls="main-nav">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <path d="M3 6h18M3 12h18M3 18h18" />
         </svg>
@@ -62,33 +63,62 @@
 
   <section class="hero">
     <div class="wrap">
-      <div>
-        <h1>Wooden lamps worth keeping</h1>
-        <p class="lede">We choose slowly and hunt once. Then we make each lamp with patience.</p>
-        <div class="hero-actions">
-          <a href="floor-lamps.html#lamps" class="btn btn-primary">Shop floor lamps</a>
-          <a href="table-lamps.html" class="hero-link">Shop table lamps</a>
-        </div>
+      <div class="hero-copy">
+        <p class="hero-eyebrow">HANDMADE WOODEN FLOOR LAMPS</p>
+        <h1>Light <em>worth having.</em></h1>
+        <p class="lede">Each lamp is made by hand from solid mahogany and finished with a cotton linen shade, in the colour you choose.</p>
       </div>
       <div class="hero-photo-glow">
-        <div class="photo-placeholder hero-slider" data-hero-slider>
-          <div class="hero-slide is-active">
+        <div class="photo-placeholder hero-slider" data-hero-slider role="region" aria-roledescription="carousel" aria-label="Floor lamps to choose from">
+          <div class="hero-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 5">
             <img src="images/hero/haven-beige-main.jpg" width="1200" height="1800" fetchpriority="high" alt="Haven floor lamp in Beige">
+            <a class="hero-caption" href="products/haven-beige.html">Haven Beige</a>
           </div>
-          <div class="hero-slide" aria-hidden="true">
-            <img src="images/hero/haven-beige-closeup.jpg" width="1200" height="1800" loading="lazy" decoding="async" alt="Close-up of the Haven floor lamp in Beige">
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true" inert>
+            <img src="images/subira-oatmeal-main.jpg" width="1200" height="1800" loading="lazy" decoding="async" alt="Subira floor lamp in Oatmeal">
+            <a class="hero-caption" href="products/subira-oatmeal.html">Subira Oatmeal</a>
           </div>
-          <div class="hero-slide" aria-hidden="true">
-            <img src="images/hero/haven-offwhite-main.jpg" width="1200" height="1800" loading="lazy" decoding="async" alt="Haven floor lamp in Off-white">
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true" inert>
+            <img src="images/penumbra-beige-main.jpg" width="1200" height="1800" loading="lazy" decoding="async" alt="Penumbra floor lamp in Beige">
+            <a class="hero-caption" href="products/penumbra-beige.html">Penumbra Beige</a>
           </div>
-          <div class="hero-slide" aria-hidden="true">
-            <img src="images/hero/haven-offwhite-night.jpg" width="1200" height="1800" loading="lazy" decoding="async" alt="Haven floor lamp in Off-white, lit at night">
-          </div>
-          <div class="hero-slide" aria-hidden="true">
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true" inert>
             <img src="images/hero/haven-oatmeal-main.jpg" width="1200" height="1800" loading="lazy" decoding="async" alt="Haven floor lamp in Oatmeal">
+            <a class="hero-caption" href="products/haven-oatmeal.html">Haven Oatmeal</a>
+          </div>
+          <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true" inert>
+            <img src="images/subira-offwhite-main.jpg" width="1200" height="1800" loading="lazy" decoding="async" alt="Subira floor lamp in Off-white">
+            <a class="hero-caption" href="products/subira-offwhite.html">Subira Off-white</a>
           </div>
         </div>
       </div>
+      <div class="hero-actions">
+        <a href="floor-lamps.html#lamps" class="btn btn-primary">Choose your lamp</a>
+        <a href="story.html" class="btn btn-outline">The story behind the name</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-strip" aria-label="Why SYIMI">
+    <div class="wrap">
+      <ul>
+        <li hidden data-stat-item="homesDelivered">
+          <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>
+          <span class="trust-text"><strong class="trust-value" data-stat="homesDelivered"></strong><span class="trust-line">Homes with a SYIMI lamp</span></span>
+        </li>
+        <li>
+          <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.6c0 4.4 3.1 7.6 7.5 9.4 4.4-1.8 7.5-5 7.5-9.4V6L12 3Z"/><path d="m8.8 12 2.3 2.3 4.3-4.6"/></svg>
+          <span class="trust-text"><strong class="trust-value">6 months</strong><span class="trust-line">Warranty from delivery</span></span>
+        </li>
+        <li>
+          <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6h10.5v9.5H2.5Z"/><path d="M13 9h4l3.5 3.5v3H13"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>
+          <span class="trust-text"><strong class="trust-value">Delivery countrywide</strong><span class="trust-line">Free within Nairobi</span></span>
+        </li>
+        <li>
+          <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+          <span class="trust-text"><strong class="trust-value">Solid mahogany</strong><span class="trust-line">Made by hand</span></span>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -100,26 +130,26 @@
       </div>
       <div class="product-grid product-grid--start">
         <a href="products/haven-beige.html" class="product-card">
-          <div class="photo-placeholder"><img src="images/haven-beige-main.jpg" alt="Haven — Beige"></div>
-          <p class="kind">Floor lamp</p>
-          <h3>Haven — Beige</h3>
+          <div class="photo-placeholder"><img src="images/haven-beige-main.jpg" alt="Haven Beige"></div>
+          <h3>Haven Beige</h3>
           <p class="price" data-price-key="haven-beige">KSh 13,500</p>
           <span class="offer-countdown" data-countdown-key="haven-beige" hidden></span>
+          <p class="card-delivery" data-delivery-line="haven-beige">Free delivery within Nairobi</p>
         </a>
-        <a href="products/penumbra-black.html" class="product-card" data-lamp="penumbra-black">
+        <a href="products/subira-beige.html" class="product-card">
+          <div class="photo-placeholder"><img src="images/subira-beige-main.jpg" alt="Subira Beige"></div>
+          <h3>Subira Beige</h3>
+          <p class="price" data-price-key="subira-beige">KSh 15,000</p>
+          <span class="offer-countdown" data-countdown-key="subira-beige" hidden></span>
+          <p class="card-delivery" data-delivery-line="subira-beige">Free delivery within Nairobi</p>
+        </a>
+        <a href="products/penumbra-beige.html" class="product-card" data-lamp="penumbra-beige">
           <span class="card-tags"><span class="card-tag card-tag--one">One of one</span></span>
-          <div class="photo-placeholder"><img src="images/penumbra-black-main.jpg" alt="Penumbra — Black"></div>
-          <p class="kind">Floor lamp</p>
-          <h3>Penumbra — Black</h3>
-          <p class="price" data-price-key="penumbra-black">KSh 16,000</p>
-          <span class="offer-countdown" data-countdown-key="penumbra-black" hidden></span>
-        </a>
-        <a href="products/haven-offwhite.html" class="product-card">
-          <div class="photo-placeholder"><img src="images/haven-offwhite-main.jpg" alt="Haven — Off-white"></div>
-          <p class="kind">Floor lamp</p>
-          <h3>Haven — Off-white</h3>
-          <p class="price" data-price-key="haven-offwhite">KSh 13,500</p>
-          <span class="offer-countdown" data-countdown-key="haven-offwhite" hidden></span>
+          <div class="photo-placeholder"><img src="images/penumbra-beige-main.jpg" alt="Penumbra Beige"></div>
+          <h3>Penumbra Beige</h3>
+          <p class="price" data-price-key="penumbra-beige">KSh 17,500</p>
+          <span class="offer-countdown" data-countdown-key="penumbra-beige" hidden></span>
+          <p class="card-delivery" data-delivery-line="penumbra-beige">Free delivery within Nairobi</p>
         </a>
       </div>
     </div>
@@ -163,8 +193,11 @@
     </div>
   </footer>
 
+  <script src="js/site-stats.js"></script>
   <script src="js/prices.js"></script>
   <script src="js/availability.js"></script>
+  <script src="js/delivery-rules.js"></script>
+  <script src="js/home-cards.js"></script>
   <script src="js/main.js"></script>
   <script src="js/hero-slider.js" defer></script>
 </body>
