@@ -6,7 +6,7 @@
    strip under the home page hero updates by itself.
    ============================================================ */
 window.SYIMI_STATS = {
-  homesDelivered: 15
+  homesDelivered: 16
 };
 
 /* ------------------------------------------------------------
