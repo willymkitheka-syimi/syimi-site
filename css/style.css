@@ -370,40 +370,91 @@ section.tight { padding: 44px 0; }
 
 /* ---------- footer ---------- */
 
+/* ---------- footer ----------
+   Light footer: the brand and social icons on the left, then five short
+   columns (Shop, SYIMI, Help, Info, Visit us), and a centered copyright
+   line. On a tablet the brand takes a full row and the columns wrap into
+   three; on a phone they wrap into two. */
 footer.site-footer {
-  background: var(--ink);
-  color: rgba(241,236,225,0.75);
-  padding: 64px 0 32px;
+  /* Deep mahogany: the brand's own wood tone taken darker, so the buttons
+     above it (--mahogany) still stand out, with linen text and brass accents. */
+  --foot-bg: #3a1a13;
+  --foot-bg-deep: #2d130e;
+  --foot-text: rgba(241, 236, 225, 0.78);
+  --foot-head: #d6b883;        /* light brass: column titles, hover, map link */
+  --foot-hair: rgba(241, 236, 225, 0.14);
+  background: linear-gradient(180deg, var(--foot-bg) 0%, var(--foot-bg-deep) 100%);
+  color: var(--foot-text);
+  padding: 60px 0 26px;
 }
-
-.footer-grid {
+.footer-cols {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 40px;
+  grid-template-columns: 1.7fr 0.8fr 0.95fr 1fr 1.05fr 1.05fr;
+  column-gap: clamp(24px, 3.2vw, 48px);
+  row-gap: 36px;
   padding-bottom: 40px;
-  border-bottom: 1px solid rgba(241,236,225,0.14);
 }
-
-.footer-grid .wordmark { color: var(--paper); }
-.footer-grid h4 {
+.footer-cols > div { min-width: 0; }
+.footer-brand .wordmark { display: inline-block; }
+.site-footer .logo-mark { height: 38px; filter: brightness(1.6) saturate(1.1); }   /* lifts the brass logo so it reads on the dark footer */
+.footer-brand p {
+  margin: 14px 0 0;
+  max-width: 30ch;
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+.footer-social { display: flex; gap: 16px; margin-top: 18px; }
+.footer-social a {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  color: var(--paper);
+  transition: color 0.2s ease;
+}
+.footer-social a:hover { color: var(--foot-head); }
+.footer-social svg { width: 20px; height: 20px; }
+.footer-social a[data-whatsapp] svg { width: 18px; height: 18px; }   /* the filled WhatsApp logo fills its box, so it sits a touch smaller to match the line icons */
+.footer-cols h4 {
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 0.9rem;
-  margin: 0 0 16px;
-  color: var(--paper);
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+  margin: 0 0 14px;
+  color: var(--foot-head);
 }
-.footer-grid ul { list-style: none; padding: 0; margin: 0; }
-.footer-grid li { margin-bottom: 10px; }
-.footer-grid a { text-decoration: none; font-size: 0.95rem; }
-.footer-grid a:hover { color: var(--rust); }
-
-.footer-bottom {
-  padding-top: 24px;
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.85rem;
-  flex-wrap: wrap;
-  gap: 10px;
+.footer-cols ul { list-style: none; padding: 0; margin: 0; }
+.footer-cols li { margin-bottom: 9px; }
+.footer-cols a { text-decoration: none; font-size: 0.84rem; color: inherit; transition: color 0.2s ease; }
+.footer-cols a:hover { color: var(--foot-head); }
+.footer-cols address { font-style: normal; font-size: 0.84rem; line-height: 1.6; margin: 0; }
+.footer-cols a.footer-map {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--foot-head);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-map svg { width: 15px; height: 15px; flex: 0 0 auto; }
+.footer-copy {
+  max-width: none;
+  margin: 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--foot-hair);
+  text-align: center;
+  font-size: 0.76rem;
+  color: rgba(241, 236, 225, 0.55);
+}
+@media (max-width: 900px) {
+  .footer-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  footer.site-footer { padding: 44px 0 22px; }
+  .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 30px; padding-bottom: 32px; }
+  .site-footer .logo-mark { height: 32px; }
 }
 
 /* ---------- form (contact) ---------- */
@@ -438,7 +489,6 @@ form.enquiry textarea { min-height: 120px; resize: vertical; }
   .hero .wrap { grid-template-columns: 1fr; }
   .product-grid { grid-template-columns: repeat(2, 1fr); }
   .product-detail .wrap { grid-template-columns: 1fr; gap: 36px; }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 640px) {
@@ -457,7 +507,6 @@ form.enquiry textarea { min-height: 120px; resize: vertical; }
   nav.main-nav a { padding: 16px 20px; border-bottom: 1px solid var(--line); }
   .nav-toggle { display: block; }
   .product-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
-  .footer-grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -671,7 +720,6 @@ form.enquiry textarea { min-height: 120px; resize: vertical; }
    ============================================================ */
 
 .logo-mark { height: 42px; width: auto; display: block; }
-.footer-grid .logo-mark { height: 38px; }
 a.wordmark { transition: opacity 0.2s ease; }
 a.wordmark:hover { opacity: 0.8; }
 
@@ -1294,11 +1342,6 @@ body.page-glow .site-header {
    ============================================================ */
 @media (max-width: 640px) {
   .logo-mark { height: 32px; }
-  .footer-grid .logo-mark { height: 30px; }
-  .footer-grid p,
-  .footer-grid a,
-  .footer-bottom { font-size: 0.85rem; }
-  .footer-grid h4 { font-size: 0.82rem; }
   .hero-actions { gap: 12px; }
   .lamp-toggle { display: none; }
   .btn { padding: 10px 16px; font-size: 0.8rem; }
@@ -1315,11 +1358,9 @@ body.page-glow .site-header {
    Applied broadly here rather than patched one spot at a time.
    ============================================================ */
 .product-detail .wrap > * { min-width: 0; }
-.footer-grid > div { min-width: 0; }
 .category-tiles > * { min-width: 0; }
 .also-like-item > div { min-width: 0; }
 .contact-method > div { min-width: 0; }
-.footer-bottom > span { min-width: 0; }
 .detail-gallery > * { min-width: 0; }
 .contact-grid > * { min-width: 0; }
 
@@ -1391,20 +1432,6 @@ body.page-glow .site-header {
 .policy li::marker { color: var(--rust); }
 .policy a { color: var(--mahogany); text-decoration: underline; text-underline-offset: 2px; }
 .policy a:hover { color: var(--rust); }
-
-.footer-legal {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 26px;
-  padding-top: 22px;
-}
-.footer-legal a { font-size: 0.88rem; text-decoration: none; }
-.footer-legal a:hover { color: var(--rust); }
-@media (max-width: 640px) {
-  .footer-legal { gap: 8px 18px; }
-  .footer-legal a { font-size: 0.82rem; }
-}
-
 
 /* ---------- contact page ---------- */
 .contact-page { padding: 56px 0 72px; }

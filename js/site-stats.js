@@ -1,7 +1,7 @@
 /* ============================================================
    SYIMI SITE STATS — numbers shown on the site, in one place.
 
-   HOMES LIT BY SYIMI:  change the number below (for example 15 to 17),
+   HOMES LIT BY SYIMI:  change the number below (for example 17 to 20),
    save, and upload this file. The "Homes with a SYIMI lamp" item in the
    strip under the home page hero updates by itself.
    ============================================================ */
