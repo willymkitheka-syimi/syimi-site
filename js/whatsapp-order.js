@@ -641,7 +641,7 @@
     var img = document.querySelector('.main-photo img, .product-detail img');
     // "haven-beige": from the button, or from the page's file name
     var lampId = btn.getAttribute('data-price-key') ||
-      ((location.pathname.match(/([^\/]+)\.html?$/) || [])[1] || '');
+      ((location.pathname.match(/([^\/]+?)(?:\.html?)?\/?$/) || [])[1] || '');
     return {
       lampId: lampId,
       name: (name || '').replace(/\s+/g, ' ').trim(),

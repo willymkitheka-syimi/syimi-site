@@ -206,7 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const entry = window.SYIMI_PRICES && window.SYIMI_PRICES[priceKey];
       const priceText = entry ? 'KSh ' + Number(entry.price).toLocaleString('en-KE') : '';
       const item = document.createElement('a');
-      item.href = `${familyKey}-${variant.slug}.html`;
+      item.href = `${familyKey}-${variant.slug}`;
       item.className = 'also-like-item';
       item.setAttribute('data-lamp', `${familyKey}-${variant.slug}`);
       // Most chosen: set favorite: true on a colour in the list above

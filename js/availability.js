@@ -99,9 +99,9 @@ window.SYIMI_DELIVERY_SETTINGS = {
 
   // The lamps that exist only once. The color is the name used on the page.
   var LAMPS = {
-    "penumbra-black": { color: "Black", url: "products/penumbra-black.html" },
-    "penumbra-offwhite": { color: "Off-white", url: "products/penumbra-offwhite.html" },
-    "penumbra-beige": { color: "Beige", url: "products/penumbra-beige.html" }
+    "penumbra-black": { color: "Black", url: "products/penumbra-black" },
+    "penumbra-offwhite": { color: "Off-white", url: "products/penumbra-offwhite" },
+    "penumbra-beige": { color: "Beige", url: "products/penumbra-beige" }
   };
 
   /* ---------------- WORDING — edit the sentences here ---------------- */
@@ -186,7 +186,7 @@ window.SYIMI_DELIVERY_SETTINGS = {
 
     var actions = el("div", "sold-actions");
     var see = el("a", "btn btn-outline", W.seeAvailable);
-    see.href = base + (others.length ? LAMPS[others[0]].url : "floor-lamps.html#lamps");
+    see.href = base + (others.length ? LAMPS[others[0]].url : "floor-lamps#lamps");
     actions.appendChild(see);
     var wait = el("a", "btn btn-primary", W.waitlist);
     wait.href = "#";
