@@ -27,7 +27,7 @@
 
 html { scroll-behavior: smooth; overflow-x: hidden; }
 /* "See other floor lamps" and similar buttons land here: the first row of lamps, just after the intro text */
-#lamps { scroll-margin-top: 16px; }
+#lamps { scroll-margin-top: 91px; } /* leaves room for the header that stays at the top */
 
 body {
   margin: 0;
@@ -37,7 +37,7 @@ body {
   font-size: 15px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden; /* safety net: decorative glow effects intentionally bleed past their box */
+  overflow-x: clip; /* trims the decorative glows. Must be "clip", not "hidden": "hidden" stops the header from staying at the top */
   overflow-wrap: break-word; /* safety net: long words/phrases break instead of forcing horizontal overflow */
 }
 
