@@ -78,7 +78,7 @@ window.SYIMI_PRICES = {
     offer: { active: false, discountedPrice: 11400, deadline: "soon" }
   },
   "haven-offwhite": {
-    price: 13500,
+    price: 14600,
     offer: { active: false, discountedPrice: 11400, deadline: "soon" }
   },
   "haven-lightslategrey": {
@@ -102,8 +102,8 @@ window.SYIMI_PRICES = {
     offer: { active: false, discountedPrice: 11900, deadline: "soon" }
   },
   "subira-offwhite": {
-    price: 15000,
-    offer: { active: false, discountedPrice: 11900, deadline: "soon" }
+    price: 16100,
+    offer: { active: false, discountedPrice: 12900, deadline: "soon" }
   },
   "subira-oatmeal": {
     price: 16100,

@@ -80,7 +80,7 @@
     receiptDelivery: 'Delivery',
     receiptTotal: 'Total',
     deliveryFree: 'Free',
-    deliveryQuoted: 'Quoted on WhatsApp',
+    deliveryQuoted: 'No more than KSh 1,500',
     payNowDeposit: function (o) {
       return o.total ? 'Pay now ' + ksh(o.deposit) + '. Balance ' + ksh(o.balance) + ' on delivery.'
                      : 'Pay the ' + DEPOSIT_PERCENT + '% deposit now. Balance on delivery.';
@@ -104,7 +104,7 @@
       return { lead: 'We can deliver as early as ' + o.earliest + '.', rest: '' };
     },
     // Outside Nairobi there is no day to pick.
-    lineOut: 'We quote delivery and confirm the date on WhatsApp.',
+    lineOut: 'We confirm the delivery cost and date on WhatsApp.',
     // If the delivery rules could not load.
     lineNoRules: 'We confirm your day and time on WhatsApp.',
 
@@ -122,7 +122,7 @@
       var lines = [
         'Hi SYIMI, I would like to order the ' + o.name + '.',
         '',
-        'Price: ' + price + (o.inside ? ' (free delivery)' : ' (delivery quoted separately)'),
+        'Price: ' + price + (o.inside ? ' (free delivery)' : ' (delivery extra, no more than KSh 1,500)'),
         'Area: ' + o.place
       ];
       if (o.inside && o.when) lines.push('Delivery: ' + o.when);
@@ -501,7 +501,7 @@
     rLampEl.textContent = lampText;
     rDeliveryEl.textContent = inside ? W.deliveryFree : W.deliveryQuoted;
     rDeliveryRow.classList.toggle('is-free', inside);
-    rTotalEl.textContent = lampText;
+    rTotalEl.textContent = inside ? lampText : lampText + ' + delivery';
     payNowEl.textContent = paysDeposit() ? W.payNowDeposit(a) : '';
   }
 

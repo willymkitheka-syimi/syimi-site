@@ -1,6 +1,6 @@
 /* ============================================================
    SYIMI — design tokens
-   Palette drawn from the workshop's own materials: ebonized
+   Palette drawn from the studio's own materials: ebonized
    mahogany, unbleached linen, the rust/terracotta shade fabric,
    brass hardware, navy linen. Not a generic warm-cream palette.
    ============================================================ */
@@ -2102,3 +2102,6 @@ body.page-glow .site-header {
    this only trims a hair when the frame is height-capped on short screens,
    instead of leaving a pale strip down one side of each photo. */
 .product-grid--tall .product-card .photo-placeholder img { object-fit: cover; }
+
+.returns-link { margin: -8px 0 16px; font-size: .9rem; }
+.returns-link a { display: inline-block; padding: 4px 0; text-decoration: underline; }
