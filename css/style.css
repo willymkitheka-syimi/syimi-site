@@ -211,7 +211,7 @@ nav.main-nav a.active::after { transform: scaleX(1); }
 
 .photo-placeholder {
   position: relative;
-  border-radius: 2px 22px 2px 22px;
+  border-radius: 0;
   overflow: hidden;
   background: var(--paper-dim);
   min-height: 320px;
@@ -1368,7 +1368,7 @@ body.page-glow .site-header {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
-    border-radius: 2px 22px 2px 22px;
+    border-radius: 0;
     aspect-ratio: 2 / 3;
     max-height: 80vh;
     background: var(--paper-dim);

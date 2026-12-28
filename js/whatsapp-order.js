@@ -157,7 +157,7 @@
 
     // header: lamp photo, title, lamp name and price, close
     '.sy-head{display:flex;align-items:center;gap:12px;padding:12px 14px 10px 20px;border-bottom:1px solid var(--line,rgba(28,22,19,.14))}' +
-    '.sy-thumb{width:40px;height:56px;flex:0 0 auto;object-fit:cover;border-radius:2px 8px 2px 8px;background:var(--paper-dim,#e8dfd0)}' +
+    '.sy-thumb{width:40px;height:56px;flex:0 0 auto;object-fit:cover;background:var(--paper-dim,#e8dfd0)}' +
     '.sy-head-text{flex:1 1 auto;min-width:0}' +
     '.sy-title{margin:0;font-family:var(--font-display,Georgia,serif);font-size:1.12rem;font-weight:500;line-height:1.2}' +
     '.sy-sub{margin:3px 0 0;font-size:.8rem;color:rgba(28,22,19,.72);line-height:1.3}' +
